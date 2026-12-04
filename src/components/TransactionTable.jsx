@@ -3,7 +3,7 @@ function TransactionTable({ transactions, onAddClick }) {
     return (
       <div className="card">
         <div className="card-header">
-          <h2>تراکنش‌ها</h2>
+          <h2>تراکنش‌ها لیست</h2>
           <button className="add-btn" onClick={onAddClick}>
             + افزودن تراکنش
           </button>
