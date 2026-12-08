@@ -1,26 +1,34 @@
-function TransactionTable({ transactions, onAddClick }) {
+import plusIcon from '../icons/plusIcon.svg';
+import alertIcon from '../icons/alert-circle.svg';
+import trashIcon from '../icons/trash.svg';
+import './TransactionTable.css';
+
+function TransactionTable({ transactions, onAddClick, onDelete }) {
+  const header = (
+    <div className="card-header">
+      <h2>تراکنش‌ها</h2>
+      <button className="add-btn" onClick={onAddClick}>
+        <img src={plusIcon} alt="" width="24" height="24" />
+        افزودن تراکنش
+      </button>
+    </div>
+  );
+
   if (transactions.length === 0) {
     return (
       <div className="card">
-        <div className="card-header">
-          <h2>تراکنش‌ها</h2>
-          <button className="add-btn" onClick={onAddClick}>
-            + افزودن تراکنش
-          </button>
+        {header}
+        <div className="empty">
+          <img src={alertIcon} alt="" width="24" height="24" />
+          <p>شما هنوز تراکنشی وارد نکرده‌اید</p>
         </div>
-        <p className="empty">شما هنوز تراکنشی وارد نکرده‌اید</p>
       </div>
     );
   }
 
   return (
     <div className="card">
-      <div className="card-header">
-        <h2>تراکنش‌ها</h2>
-        <button className="add-btn" onClick={onAddClick}>
-          + افزودن تراکنش
-        </button>
-      </div>
+      {header}
       <table>
         <thead>
           <tr>
@@ -28,6 +36,7 @@ function TransactionTable({ transactions, onAddClick }) {
             <th>درآمد (تومان)</th>
             <th>هزینه (تومان)</th>
             <th>شرح</th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
@@ -41,6 +50,11 @@ function TransactionTable({ transactions, onAddClick }) {
                 {t.type === 'expense' ? '-' + t.amount.toLocaleString('fa-IR') : ''}
               </td>
               <td>{t.description}</td>
+              <td>
+                <button className="delete-btn" onClick={() => onDelete(t.id)}>
+                  <img src={trashIcon} alt="حذف" width="24" height="24" />
+                </button>
+              </td>
             </tr>
           ))}
         </tbody>
