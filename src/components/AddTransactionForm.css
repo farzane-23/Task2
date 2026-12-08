@@ -1,0 +1,111 @@
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.add-form h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.add-form .close-btn {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.add-form .field {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.add-form .field > span {
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.add-form .field.radio-field {
+  height: 24px;
+}
+
+.input-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.input-wrap input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.input-wrap img {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.radio-group {
+  display: flex;
+  gap: 10px;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end; 
+  gap: 8px;
+}
+.submit-btn,
+.cancel-btn {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.submit-btn {
+  background: #0e33f3;
+  color: white;
+  border: none;
+}
+
+.cancel-btn {
+  background: white;
+  color: #242d35;
+  border: 1px solid #d9d9d9;
+}.radio-group input {
+  margin: 0;
+  accent-color: #1d3df5;
+}
