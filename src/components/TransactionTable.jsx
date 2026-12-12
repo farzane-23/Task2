@@ -1,14 +1,20 @@
 import plusIcon from '../icons/plusIcon.svg';
+import plusMobileIcon from '../icons/plusIcon-mobile.svg';
 import alertIcon from '../icons/alert-circle.svg';
+import alertMobileIcon from '../icons/alert-circle-mobile.svg';
 import trashIcon from '../icons/trash.svg';
-import './TransactionTable.css';
+import trashMobileIcon from '../icons/trash-mobile.svg';
+import styles from './TransactionTable.module.css';
 
 function TransactionTable({ transactions, onAddClick, onDelete }) {
   const header = (
-    <div className="card-header">
-      <h2>تراکنش‌ها</h2>
-      <button className="add-btn" onClick={onAddClick}>
-        <img src={plusIcon} alt="" width="24" height="24" />
+    <div className={styles.cardHeader}>
+      <h2 className={styles.title}>تراکنش‌ها</h2>
+      <button className={styles.addBtn} onClick={onAddClick}>
+        <picture>
+          <source media="(max-width: 600px)" srcSet={plusMobileIcon} />
+          <img src={plusIcon} alt="" width="24" height="24" />
+        </picture>
         افزودن تراکنش
       </button>
     </div>
@@ -16,10 +22,13 @@ function TransactionTable({ transactions, onAddClick, onDelete }) {
 
   if (transactions.length === 0) {
     return (
-      <div className="card">
+      <div className={`${styles.card} ${styles.cardEmpty}`}>
         {header}
-        <div className="empty">
-          <img src={alertIcon} alt="" width="24" height="24" />
+        <div className={styles.empty}>
+          <picture>
+            <source media="(max-width: 600px)" srcSet={alertMobileIcon} />
+            <img src={alertIcon} alt="" width="24" height="24" />
+          </picture>
           <p>شما هنوز تراکنشی وارد نکرده‌اید</p>
         </div>
       </div>
@@ -27,9 +36,16 @@ function TransactionTable({ transactions, onAddClick, onDelete }) {
   }
 
   return (
-    <div className="card">
+    <div className={styles.card}>
       {header}
-      <table>
+      <table className={styles.table}>
+        <colgroup>
+          <col className={styles.colDate} />
+          <col className={styles.colIncome} />
+          <col className={styles.colExpense} />
+          <col className={styles.colDesc} />
+          <col className={styles.colAction} />
+        </colgroup>
         <thead>
           <tr>
             <th>تاریخ</th>
@@ -42,17 +58,30 @@ function TransactionTable({ transactions, onAddClick, onDelete }) {
         <tbody>
           {transactions.map((t) => (
             <tr key={t.id}>
-              <td>{t.date}</td>
-              <td className="income" dir="ltr">
-                {t.type === 'income' ? '+' + t.amount.toLocaleString('fa-IR') : ''}
+              <td className={styles.cellDate}>{t.date}</td>
+              <td className={`${styles.amount} ${styles.income}`} dir="ltr">
+                {t.type === 'income'
+                  ? '+' + t.amount.toLocaleString('fa-IR')
+                  : ''}
               </td>
-              <td className="expense" dir="ltr">
-                {t.type === 'expense' ? '-' + t.amount.toLocaleString('fa-IR') : ''}
+              <td className={`${styles.amount} ${styles.expense}`} dir="ltr">
+                {t.type === 'expense'
+                  ? '-' + t.amount.toLocaleString('fa-IR')
+                  : ''}
               </td>
-              <td>{t.description}</td>
-              <td>
-                <button className="delete-btn" onClick={() => onDelete(t.id)}>
-                  <img src={trashIcon} alt="حذف" width="24" height="24" />
+              <td className={styles.cellDesc}>{t.description}</td>
+              <td className={styles.cellAction}>
+                <button
+                  className={styles.deleteBtn}
+                  onClick={() => onDelete(t.id)}
+                >
+                  <picture>
+                    <source
+                      media="(max-width: 600px)"
+                      srcSet={trashMobileIcon}
+                    />
+                    <img src={trashIcon} alt="حذف" width="24" height="24" />
+                  </picture>
                 </button>
               </td>
             </tr>

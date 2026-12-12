@@ -1,0 +1,200 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-sizing: border-box;
+  width: 816px;
+  max-width: 100%;
+  margin: 75px auto;
+  padding: 36px 24px;
+  background: #ffffff;
+  border-radius: 16px;
+}
+
+.cardEmpty {
+  min-height: 875px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  margin: 0;
+  color: #242d35;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.addBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  height: 48px;
+  padding: 0 25px;
+  background: #0e33f3;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.colDate,
+.colIncome,
+.colExpense {
+  width: 160px;
+}
+
+.colDesc {
+  width: 240px;
+}
+
+.colAction {
+  width: 48px;
+}
+
+.table th {
+  text-align: right;
+  color: #6b7580;
+  font-weight: 500;
+  padding: 16px 16px 15px;
+  line-height: 20px;
+  border-bottom: 1px solid #a0ccf8;
+}
+
+.table td {
+  padding: 14px 16px;
+  line-height: 20px;
+}
+
+.table .cellAction {
+  padding: 12px;
+}
+
+.amount {
+  text-align: right;
+}
+
+.income {
+  color: #16a34a;
+}
+
+.expense {
+  color: #ef4444;
+}
+
+.deleteBtn {
+  display: flex;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.addBtn picture,
+.addBtn img,
+.deleteBtn picture,
+.deleteBtn img,
+.empty picture,
+.empty img {
+  display: block;
+}
+
+.empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #9ca3af;
+  opacity: 0.8;
+  font-size: 13px;
+}
+
+.empty p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .card {
+    width: auto;
+    margin: 21px 16px;
+  }
+
+  .addBtn {
+    gap: 10px;
+    padding: 0 24px;
+    font-size: 20px;
+  }
+
+  .table {
+    display: block;
+  }
+
+  .table colgroup,
+  .table thead {
+    display: none;
+  }
+
+  .table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'date amount'
+      'desc delete';
+    align-items: center;
+    row-gap: 8px;
+    padding: 14px 16px;
+    background: #f7f8fa;
+    border-radius: 8px;
+  }
+
+  .table td {
+    padding: 0;
+  }
+
+  .cellDate {
+    grid-area: date;
+  }
+
+  .amount {
+    grid-area: amount;
+    text-align: left;
+  }
+
+  .amount:empty {
+    display: none;
+  }
+
+  .amount:not(:empty)::before {
+    content: 'تومان ';
+  }
+
+  .cellDesc {
+    grid-area: desc;
+  }
+
+  .table .cellAction {
+    grid-area: delete;
+    justify-self: start;
+    padding: 0;
+  }
+}
