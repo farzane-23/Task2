@@ -1,0 +1,167 @@
+.addForm {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  color: #242d35;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.title {
+  margin: 0;
+  padding: 15px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 24px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.radioField {
+  height: 24px;
+}
+
+.label {
+  width: 150px;
+  flex-shrink: 0;
+}
+
+.inputWrap {
+  position: relative;
+  flex: 1;
+}
+
+.inputWrap input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.inputWrap img {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.inputWrap .invalid {
+  border-color: #ef4444;
+}
+
+.errorText {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: #ef4444;
+}
+
+.radioGroup {
+  display: flex;
+  flex: 1;
+}
+
+.radioGroup label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+}
+
+.radioGroup input {
+  margin: 0;
+  accent-color: #0e33f3;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 24px 20px;
+}
+
+.submitBtn,
+.cancelBtn {
+  box-sizing: border-box;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.submitBtn {
+  padding: 4px 15px;
+  background: #0e33f3;
+  color: #ffffff;
+  border: 1px solid #0e33f3;
+  box-shadow: 0 2px 0 rgba(14, 51, 243, 0.1);
+}
+
+.cancelBtn {
+  padding: 4px 14px;
+  background: #ffffff;
+  color: #242d35;
+  border: 1px solid #d9d9d9;
+}
+
+@media (max-width: 600px) {
+  .addForm {
+    gap: 24px;
+  }
+
+  .closeBtn {
+    display: none;
+  }
+
+  .title {
+    padding: 26px 0 0;
+    text-align: center;
+  }
+
+  .label {
+    width: 116px;
+  }
+
+  .formActions {
+    gap: 16px;
+    padding: 0 16px 24px;
+  }
+
+  .submitBtn,
+  .cancelBtn {
+    flex: 1;
+    padding: 8px 15px;
+  }
+}

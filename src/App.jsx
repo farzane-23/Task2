@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import TransactionTable from './components/TransactionTable';
 import AddTransactionForm from './components/AddTransactionForm';
-import './App.css';
+import styles from './App.module.css';
 
 const STORAGE_KEY = 'expenseTrackerData';
 
@@ -39,8 +39,8 @@ function App() {
         onDelete={handleDeleteTransaction}
       />
       {isModalOpen && (
-        <div className="overlay">
-          <div className="modal">
+        <div className={styles.overlay}>
+          <div className={styles.modal}>
             <AddTransactionForm
               onSubmit={handleAddTransaction}
               onCancel={() => setIsModalOpen(false)}

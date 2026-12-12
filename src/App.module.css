@@ -1,0 +1,51 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 100px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.modal {
+  position: relative;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 0;
+  width: 520px;
+  max-width: 90vw;
+  direction: rtl;
+  box-shadow:
+    0 6px 16px 0 rgba(0, 0, 0, 0.08),
+    0 3px 6px -4px rgba(0, 0, 0, 0.12),
+    0 9px 28px 8px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 600px) {
+  .overlay {
+    justify-content: flex-end;
+    padding: 0;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.2);
+  }
+
+  .modal::before {
+    content: '';
+    display: block;
+    width: 26px;
+    height: 4px;
+    margin: 20px auto 0;
+    border-radius: 2px;
+    background: #d9d9d9;
+  }
+}
