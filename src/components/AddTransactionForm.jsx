@@ -30,7 +30,7 @@ function validateDate(value) {
     day < 1 ||
     day > maxDay
   ) {
-    return 'تاریخ واردشده معتبر نسسیست';
+    return 'تاریخ واردشده معتبر نیست';
   }
   return '';
 }
