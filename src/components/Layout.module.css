@@ -1,0 +1,10 @@
+.main {
+  box-sizing: border-box;
+  padding: 24px 16px;
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,15 @@
+.card {
+  display: block;
+  width: 448px;
+  max-width: 100%;
+  height: auto;
+  margin: 180px auto 0;
+  border-radius: 16px;
+}
+
+@media (max-width: 600px) {
+  .card {
+    width: 100%;
+    margin-top: 224px;
+  }
+}
