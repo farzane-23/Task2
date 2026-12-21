@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import logo from '../icons/logo.svg';
+import logo from '../../icons/logo.svg';
 import styles from './Header.module.css';
 
 function getItemClass({ isActive }) {
@@ -14,10 +14,10 @@ function Header() {
           <img src={logo} alt="جیب‌تو" />
         </div>
         <div className={styles.links}>
-          <NavLink to="/dashboard" className={getItemClass}>
+          <NavLink to="/dashboard" end className={getItemClass}>
             داشبورد
           </NavLink>
-          <NavLink to="/expenses" className={getItemClass}>
+          <NavLink to="/expenses" end className={getItemClass}>
             لیست هزینه‌ها
           </NavLink>
         </div>

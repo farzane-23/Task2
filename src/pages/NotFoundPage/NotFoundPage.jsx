@@ -1,4 +1,4 @@
-import notFoundImage from '../icons/404.png';
+import notFoundImage from '../../icons/404.png';
 import styles from './NotFoundPage.module.css';
 
 function NotFoundPage() {

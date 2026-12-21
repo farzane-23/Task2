@@ -1,8 +1,8 @@
 import { useContext, useState } from 'react';
-import { TransactionContext } from '../context/TransactionContext';
-import closeIcon from '../icons/close.svg';
-import calendarIcon from '../icons/calendar.svg';
-import calendarMobileIcon from '../icons/calendar-mobile.svg';
+import { TransactionContext } from '../../context/TransactionContext';
+import closeIcon from '../../icons/close.svg';
+import calendarIcon from '../../icons/calendar.svg';
+import calendarMobileIcon from '../../icons/calendar-mobile.svg';
 import styles from './AddTransactionForm.module.css';
 
 const PERSIAN_DIGITS = '۰۱۲۳۴۵۶۷۸۹';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import TransactionTable from '../components/TransactionTable';
-import AddTransactionForm from '../components/AddTransactionForm';
+import TransactionTable from '../../components/TransactionTable/TransactionTable';
+import AddTransactionForm from '../../components/AddTransactionForm/AddTransactionForm';
 import styles from './TransactionsPage.module.css';
 
 function TransactionsPage() {

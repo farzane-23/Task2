@@ -1,11 +1,11 @@
 import { useContext } from 'react';
-import { TransactionContext } from '../context/TransactionContext';
-import plusIcon from '../icons/plusIcon.svg';
-import plusMobileIcon from '../icons/plusIcon-mobile.svg';
-import alertIcon from '../icons/alert-circle.svg';
-import alertMobileIcon from '../icons/alert-circle-mobile.svg';
-import trashIcon from '../icons/trash.svg';
-import trashMobileIcon from '../icons/trash-mobile.svg';
+import { TransactionContext } from '../../context/TransactionContext';
+import plusIcon from '../../icons/plusIcon.svg';
+import plusMobileIcon from '../../icons/plusIcon-mobile.svg';
+import alertIcon from '../../icons/alert-circle.svg';
+import alertMobileIcon from '../../icons/alert-circle-mobile.svg';
+import trashIcon from '../../icons/trash.svg';
+import trashMobileIcon from '../../icons/trash-mobile.svg';
 import styles from './TransactionTable.module.css';
 
 function TransactionTable({ onAddClick }) {

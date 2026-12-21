@@ -1,9 +1,9 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import TransactionProvider from './context/TransactionProvider';
-import Layout from './components/Layout';
-import DashboardPage from './pages/DashboardPage';
-import TransactionsPage from './pages/TransactionsPage';
-import NotFoundPage from './pages/NotFoundPage';
+import Layout from './components/Layout/Layout';
+import DashboardPage from './pages/DashboardPage/DashboardPage';
+import TransactionsPage from './pages/TransactionsPage/TransactionsPage';
+import NotFoundPage from './pages/NotFoundPage/NotFoundPage';
 
 function App() {
   return (
