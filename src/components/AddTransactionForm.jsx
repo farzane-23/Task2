@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
+import { TransactionContext } from '../context/TransactionContext';
 import closeIcon from '../icons/close.svg';
 import calendarIcon from '../icons/calendar.svg';
 import calendarMobileIcon from '../icons/calendar-mobile.svg';
@@ -45,12 +46,21 @@ function validateAmount(value) {
 
 function validateDescription(value) {
   const text = value.trim();
-  if (text.length < 2) return 'شرح باید حداقل ۲ حرف باشد';
+  const letters = text.match(/\p{L}/gu) ?? [];
+  if (letters.length < 2) return 'شرح باید حداقل ۲ حرف باشد';
   if (text.length > 60) return 'شرح نباید بیشتر از ۶۰ حرف باشد';
   return '';
 }
 
-function AddTransactionForm({ onSubmit, onCancel }) {
+const validators = {
+  date: validateDate,
+  amount: validateAmount,
+  description: validateDescription,
+};
+
+function AddTransactionForm({ onClose }) {
+  const { dispatch } = useContext(TransactionContext);
+
   const [date, setDate] = useState('');
   const [amount, setAmount] = useState('');
   const [type, setType] = useState('income');
@@ -61,30 +71,42 @@ function AddTransactionForm({ onSubmit, onCancel }) {
     setErrors((prev) => ({ ...prev, [field]: '' }));
   }
 
+  function handleBlur(field, value) {
+    setErrors((prev) => ({ ...prev, [field]: validators[field](value) }));
+  }
+
   function handleSubmit(e) {
     e.preventDefault();
 
-    const newErrors = {
-      date: validateDate(date),
-      amount: validateAmount(amount),
-      description: validateDescription(description),
-    };
-    setErrors(newErrors);
+    const values = { date, amount, description };
+    const invalidField = Object.keys(validators).find((field) =>
+      validators[field](values[field]),
+    );
 
-    if (Object.values(newErrors).some(Boolean)) return;
+    if (invalidField) {
+      setErrors({
+        [invalidField]: validators[invalidField](values[invalidField]),
+      });
+      return;
+    }
 
-    onSubmit({
-      id: Date.now(),
-      date: toPersianDigits(toEnglishDigits(date.trim())),
-      amount: Number(amount),
-      type,
-      description: description.trim(),
+    setErrors({});
+    dispatch({
+      type: 'ADD_TRANSACTION',
+      payload: {
+        id: Date.now(),
+        date: toPersianDigits(toEnglishDigits(date.trim())),
+        amount: Number(amount),
+        type,
+        description: description.trim(),
+      },
     });
+    onClose();
   }
 
   return (
     <form className={styles.addForm} onSubmit={handleSubmit} noValidate>
-      <button type="button" className={styles.closeBtn} onClick={onCancel}>
+      <button type="button" className={styles.closeBtn} onClick={onClose}>
         <img src={closeIcon} alt="بستن" width="13" height="13" />
       </button>
 
@@ -102,6 +124,7 @@ function AddTransactionForm({ onSubmit, onCancel }) {
                 setDate(e.target.value);
                 clearError('date');
               }}
+              onBlur={() => handleBlur('date', date)}
             />
             <picture>
               <source media="(max-width: 600px)" srcSet={calendarMobileIcon} />
@@ -124,6 +147,7 @@ function AddTransactionForm({ onSubmit, onCancel }) {
                 setAmount(e.target.value);
                 clearError('amount');
               }}
+              onBlur={() => handleBlur('amount', amount)}
             />
             {errors.amount && (
               <p className={styles.errorText}>{errors.amount}</p>
@@ -168,6 +192,7 @@ function AddTransactionForm({ onSubmit, onCancel }) {
                 setDescription(e.target.value);
                 clearError('description');
               }}
+              onBlur={() => handleBlur('description', description)}
             />
             {errors.description && (
               <p className={styles.errorText}>{errors.description}</p>
@@ -177,7 +202,7 @@ function AddTransactionForm({ onSubmit, onCancel }) {
       </div>
 
       <div className={styles.formActions}>
-        <button type="button" className={styles.cancelBtn} onClick={onCancel}>
+        <button type="button" className={styles.cancelBtn} onClick={onClose}>
           انصراف
         </button>
         <button type="submit" className={styles.submitBtn}>

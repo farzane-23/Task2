@@ -8,18 +8,25 @@
 }
 
 .title {
+  box-sizing: border-box;
+  height: 52px;
   margin: 0;
-  padding: 15px 24px;
+  padding: 20px 24px 8px;
   font-size: 16px;
   font-weight: 500;
   line-height: 22px;
+  box-shadow: inset 0 -1px 0 rgba(5, 5, 5, 0.06);
 }
 
 .closeBtn {
   position: absolute;
-  top: 20px;
-  left: 20px;
+  top: 12px;
+  left: 12px;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
   background: none;
   border: none;
   padding: 0;
@@ -46,6 +53,7 @@
 .label {
   width: 150px;
   flex-shrink: 0;
+  line-height: 24px;
 }
 
 .inputWrap {
@@ -58,10 +66,19 @@
   box-sizing: border-box;
   height: 40px;
   padding: 0 12px;
-  border: 1px solid #d9d9d9;
+  border: 1px solid #dcdfe3;
   border-radius: 6px;
   font-family: inherit;
   font-size: 16px;
+}
+.inputWrap input[type='number'] {
+  appearance: textfield;
+}
+
+.inputWrap input[type='number']::-webkit-inner-spin-button,
+.inputWrap input[type='number']::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
 }
 
 .inputWrap img {
@@ -89,25 +106,44 @@
 .radioGroup {
   display: flex;
   flex: 1;
+  gap: 8px;
+  color: rgba(0, 0, 0, 0.88);
 }
 
 .radioGroup label {
   display: flex;
   flex: 1;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  cursor: pointer;
 }
 
 .radioGroup input {
+  appearance: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
   margin: 0;
-  accent-color: #0e33f3;
+  border: 1px solid #d9d9d9;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.radioGroup input:checked {
+  border-color: #0e33f3;
+  background: radial-gradient(circle, #0e33f3 0 4px, #ffffff 4px);
 }
 
 .formActions {
+  box-sizing: border-box;
   display: flex;
   justify-content: flex-end;
+  align-items: flex-start;
   gap: 8px;
+  height: 52px;
   padding: 0 24px 20px;
+  box-shadow: inset 0 1px 0 rgba(5, 5, 5, 0.06);
 }
 
 .submitBtn,
@@ -133,7 +169,8 @@
   padding: 4px 14px;
   background: #ffffff;
   color: #242d35;
-  border: 1px solid #d9d9d9;
+  border: 1px solid #dcdfe3;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.02);
 }
 
 @media (max-width: 600px) {
@@ -146,17 +183,25 @@
   }
 
   .title {
+    height: auto;
     padding: 26px 0 0;
     text-align: center;
+    box-shadow: none;
   }
 
   .label {
     width: 116px;
   }
 
+  .formFields {
+    padding: 0 26px;
+  }
+
   .formActions {
+    height: auto;
     gap: 16px;
     padding: 0 16px 24px;
+    box-shadow: none;
   }
 
   .submitBtn,

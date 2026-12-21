@@ -5,7 +5,7 @@
   box-sizing: border-box;
   width: 816px;
   max-width: 100%;
-  margin: 75px auto;
+  margin: 0 auto;
   padding: 36px 24px;
   background: #ffffff;
   border-radius: 16px;
@@ -31,20 +31,25 @@
 .addBtn {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
+  gap: 10px;
   height: 48px;
-  padding: 0 25px;
+  padding: 0 24px;
   background: #0e33f3;
   color: white;
   border: none;
   border-radius: 8px;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 20px;
   cursor: pointer;
+}
+
+.tableWrap {
+  overflow-x: auto;
 }
 
 .table {
   width: 100%;
+  min-width: 768px;
   table-layout: fixed;
   border-collapse: collapse;
   font-size: 16px;
@@ -84,14 +89,15 @@
 
 .amount {
   text-align: right;
+  font-weight: 500;
 }
 
 .income {
-  color: #16a34a;
+  color: #3ebd93;
 }
 
 .expense {
-  color: #ef4444;
+  color: #ef4e4e;
 }
 
 .deleteBtn {
@@ -118,29 +124,23 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #9ca3af;
+  color: #6b7580;
   opacity: 0.8;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .empty p {
   margin: 0;
 }
 
-@media (max-width: 600px) {
-  .card {
-    width: auto;
-    margin: 21px 16px;
-  }
-
-  .addBtn {
-    gap: 10px;
-    padding: 0 24px;
-    font-size: 20px;
+@media (max-width: 850px) {
+  .tableWrap {
+    overflow: visible;
   }
 
   .table {
     display: block;
+    min-width: 0;
   }
 
   .table colgroup,
@@ -151,7 +151,7 @@
   .table tbody {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
   }
 
   .table tr {
@@ -161,9 +161,9 @@
       'date amount'
       'desc delete';
     align-items: center;
-    row-gap: 8px;
+    row-gap: 10px;
     padding: 14px 16px;
-    background: #f7f8fa;
+    background: #fafafb;
     border-radius: 8px;
   }
 
@@ -196,5 +196,12 @@
     grid-area: delete;
     justify-self: start;
     padding: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    width: auto;
+    margin: 0;
   }
 }
