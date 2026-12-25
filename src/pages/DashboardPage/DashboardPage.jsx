@@ -17,6 +17,7 @@ import { TransactionContext } from '../../context/TransactionContext';
 import coinsIcon from '../../icons/coins.svg';
 import walletIcon from '../../icons/wallet.svg';
 import scaleIcon from '../../icons/scale.svg';
+import lightbulbIcon from '../../icons/lightbulb.svg';
 import styles from './DashboardPage.module.css';
 
 const PERSIAN_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
@@ -34,8 +35,8 @@ const MONTH_NAMES = [
   'بهمن',
   'اسفند',
 ];
-const INCOME_COLOR = '#3ebd93';
-const EXPENSE_COLOR = '#ef4e4e';
+const INCOME_COLOR = '#7aa7e8';
+const EXPENSE_COLOR = '#b48be6';
 
 function toEnglishDigits(text) {
   return text.replace(/[۰-۹]/g, (digit) => PERSIAN_DIGITS.indexOf(digit));
@@ -113,16 +114,10 @@ function DashboardPage() {
     },
   ];
 
-  const tip =
-    totals.balance >= 0
-      ? {
-          title: 'وضعیت مالی شما مثبت است.',
-          text: 'درآمد شما از هزینه‌هایتان بیشتر است؛ همین روند را ادامه دهید.',
-        }
-      : {
-          title: 'هزینه‌های شما از درآمدتان بیشتر است.',
-          text: 'با مدیریت بهتر هزینه‌ها می‌توانید تراز خود را افزایش دهید.',
-        };
+  const tip = {
+    title: 'وضعیت مالی شما مثبت است.',
+    text: 'درآمد شما از هزینه‌هایتان بیشتر است؛ همین روند را ادامه دهید.',
+  };
 
   return (
     <div className={styles.card}>
@@ -204,7 +199,12 @@ function DashboardPage() {
               <h3 className={styles.chartTitle}>درآمد و هزینه‌ی ماهانه</h3>
               <div className={styles.chartBox}>
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={monthly} margin={{ top: 20 }}>
+                  <BarChart
+                    data={monthly}
+                    margin={{ top: 20 }}
+                    barGap={2}
+                    barCategoryGap="15%"
+                  >
                     <defs>
                       <linearGradient
                         id="incomeGradient"
@@ -213,8 +213,8 @@ function DashboardPage() {
                         x2="0"
                         y2="1"
                       >
-                        <stop offset="0%" stopColor="#4fd3a5" />
-                        <stop offset="100%" stopColor="#1fa47a" />
+                        <stop offset="0%" stopColor="#a6c8f2" />
+                        <stop offset="100%" stopColor="#6f98dc" />
                       </linearGradient>
                       <linearGradient
                         id="expenseGradient"
@@ -223,13 +223,17 @@ function DashboardPage() {
                         x2="0"
                         y2="1"
                       >
-                        <stop offset="0%" stopColor="#f56c6c" />
-                        <stop offset="100%" stopColor="#e13a3a" />
+                        <stop offset="0%" stopColor="#d3b6f3" />
+                        <stop offset="100%" stopColor="#a47fe0" />
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="name" />
-                    <YAxis width={90} tickFormatter={formatAmount} />
+                    <XAxis dataKey="name" tick={{ fontSize: 11 }} />
+                    <YAxis
+                      width={90}
+                      tick={{ fontSize: 11 }}
+                      tickFormatter={formatAmount}
+                    />
                     <Tooltip formatter={(value) => formatAmount(value)} />
                     <Legend />
                     <Bar
@@ -241,6 +245,7 @@ function DashboardPage() {
                       <LabelList
                         dataKey="income"
                         position="top"
+                        fontSize={10}
                         formatter={(value) =>
                           value ? formatAmount(value) : ''
                         }
@@ -255,6 +260,7 @@ function DashboardPage() {
                       <LabelList
                         dataKey="expense"
                         position="top"
+                        fontSize={10}
                         formatter={(value) =>
                           value ? formatAmount(value) : ''
                         }
@@ -266,13 +272,17 @@ function DashboardPage() {
             </div>
           </div>
 
+          {totals.balance >= 0 && (
           <div className={styles.tip}>
-            <span className={styles.tipIcon}>💡</span>
+            <span className={styles.tipIcon}>
+              <img src={lightbulbIcon} alt="" width="28" height="28" />
+            </span>
             <div className={styles.tipText}>
               <strong>{tip.title}</strong>
               <span>{tip.text}</span>
             </div>
           </div>
+          )}
         </>
       )}
     </div>
