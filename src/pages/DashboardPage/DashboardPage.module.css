@@ -1,4 +1,6 @@
 .card {
+  position: relative;
+  overflow: hidden;
   box-sizing: border-box;
   width: 816px;
   max-width: 100%;
@@ -8,9 +10,26 @@
   border-radius: 16px;
 }
 
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 112px;
+  background: url('../../icons/wave-top.svg') no-repeat top left / 100% 100%;
+  pointer-events: none;
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
 .header {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 4px;
   min-height: 48px;
 }
 
@@ -21,8 +40,214 @@
   font-weight: 600;
 }
 
+.subtitle {
+  margin: 0;
+  color: #6b7580;
+  font-size: 14px;
+}
+
+.empty {
+  margin: 24px 0 0;
+  color: #6b7580;
+  font-size: 16px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.summaryCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: hidden;
+  padding: 20px 16px;
+  border-radius: 12px;
+}
+
+.cardIncome {
+  background: linear-gradient(180deg, #eef6fe, #dcebfb);
+}
+
+.cardExpense {
+  background: linear-gradient(180deg, #f4f1fe, #e6dcfc);
+}
+
+.cardBalance {
+  background: linear-gradient(180deg, #e7edfd, #d2dffc);
+}
+
+.summaryText {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summaryLabel {
+  color: #3b4260;
+  font-size: 14px;
+}
+
+.summaryValue {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.iconCircle {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+}
+
+.income {
+  color: #2b3a7a;
+}
+
+.expense {
+  color: #6b3fa8;
+}
+
+.balance {
+  color: #2b3a7a;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.chartCard {
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #eef0f3;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(36, 45, 53, 0.06);
+}
+
+.chartTitle {
+  margin: 0 0 16px;
+  color: #242d35;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.chartBox {
+  direction: ltr;
+  height: 280px;
+}
+
+.donutBox {
+  position: relative;
+  direction: ltr;
+  height: 220px;
+}
+
+.donutCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.donutPercent {
+  color: #242d35;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.donutLabel {
+  color: #6b7580;
+  font-size: 13px;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+  color: #242d35;
+  font-size: 14px;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.tip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  margin-top: 16px;
+  padding: 16px;
+  background:
+    url('../../icons/wave-tip.svg') no-repeat left / 60% 100%,
+    #f1f3fe;
+  border: 1px solid #dfe3fb;
+  border-radius: 12px;
+}
+
+.tipIcon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+}
+
+.tipText {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #242d35;
+  font-size: 14px;
+}
+
+@media (max-width: 850px) {
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 600px) {
   .card {
     width: auto;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
   }
 }
